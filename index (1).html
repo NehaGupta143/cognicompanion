@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CogniCompanion — Digital Wellness Exercises</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ── Natural Tones palette from index.css ── */
+  :root {
+    /* Sage green — primary (Anxiety) */
+    --sage:        #4a5d50;   /* brand-sage-600 */
+    --sage-light:  #e8ede9;   /* brand-sage-100 */
+    --sage-muted:  #a7c1af;   /* brand-sage-300 */
+    --sage-pale:   #f4f7f5;   /* brand-sage-50  */
+    --sage-mid:    #88a090;   /* brand-sage-400/500 */
+
+    /* Sky blue — ADHD */
+    --sky:         #4a5d50;   /* reuse forest for border depth */
+    --sky-main:    #A8C6D0;   /* brand-sky-200  */
+    --sky-light:   rgba(168,198,208,0.18); /* brand-sky-100 */
+    --sky-dark:    #3b4b41;   /* brand-sky-700  */
+
+    /* Peach coral — Progress */
+    --coral:       #c98253;   /* brand-coral-600 */
+    --coral-main:  #F2D2BD;   /* brand-coral-200 */
+    --coral-light: rgba(242,210,189,0.25); /* brand-coral-100 */
+    --coral-mid:   #e09d70;   /* brand-coral-500 */
+
+    /* Cream neutrals */
+    --bg:          #FDFCF8;   /* brand-cream-50  */
+    --bg2:         #F8F9F5;   /* brand-cream-100 */
+    --border:      #E8EDE9;   /* brand-cream-200 */
+    --border2:     #d7ded8;   /* brand-cream-300 */
+
+    /* Text */
+    --dark:        #1d2520;   /* brand-sage-900 */
+    --mid:         #2c3831;   /* brand-sage-800 */
+    --muted:       #4a5d50;   /* brand-sage-600 */
+    --subtle:      #88a090;   /* brand-sage-500 */
+    --white:       #ffffff;
+
+    --card-radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Noise texture */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 1.1rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(253,252,248,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-wrap {
+    display: flex; align-items: center; gap: 0.75rem;
+    cursor: default; text-decoration: none;
+  }
+
+  /* Leaf icon in rounded-2xl sage-600 square — exact spec from brief */
+  .logo-icon-box {
+    width: 40px; height: 40px;
+    border-radius: 14px;
+    background: var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(74,93,80,0.25);
+  }
+
+  .logo-icon-box svg {
+    width: 20px; height: 20px;
+    color: #fff;
+    stroke: #fff;
+  }
+
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+
+  .logo-name {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+  }
+
+  .logo-name span { color: var(--sage); }
+
+  .logo-sub {
+    font-size: 0.62rem;
+    color: var(--subtle);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--border2);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 3rem 4rem 2rem;
+    position: relative; z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--dark);
+    max-width: 680px;
+    margin-bottom: 1rem;
+    letter-spacing: -0.03em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage);
+    font-weight: 700;
+  }
+
+  .hero p {
+    font-size: 0.975rem;
+    color: var(--subtle);
+    max-width: 480px;
+    line-height: 1.75;
+  }
+
+  /* ── CATEGORY NAV ── */
+  .category-nav {
+    padding: 2rem 4rem 0;
+    display: flex; gap: 0.65rem; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+
+  .cat-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    border: 1.5px solid transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    background: transparent;
+  }
+
+  /* Anxiety = Sage */
+  .cat-btn[data-cat="anxiety"] { border-color: var(--sage); color: var(--sage); }
+  .cat-btn[data-cat="anxiety"].active,
+  .cat-btn[data-cat="anxiety"]:hover { background: var(--sage); color: white; }
+
+  /* ADHD = Sky blue */
+  .cat-btn[data-cat="adhd"] { border-color: var(--sky-main); color: #3b7d90; }
+  .cat-btn[data-cat="adhd"].active,
+  .cat-btn[data-cat="adhd"]:hover { background: var(--sky-main); color: var(--dark); }
+
+  /* Progress = Coral peach */
+  .cat-btn[data-cat="progress"] { border-color: var(--coral); color: var(--coral); }
+  .cat-btn[data-cat="progress"].active,
+  .cat-btn[data-cat="progress"]:hover { background: var(--coral); color: white; }
+
+  /* All */
+  .cat-btn[data-cat="all"] { border-color: var(--border2); color: var(--subtle); }
+  .cat-btn[data-cat="all"]:hover { background: var(--border); color: var(--mid); }
+
+  /* ── EXERCISE GRID ── */
+  .exercises-section {
+    padding: 2rem 4rem 4rem;
+    position: relative; z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: var(--subtle);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  .exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .exercise-card {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    padding: 1.6rem;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.28s ease;
+    display: none;
+  }
+
+  .exercise-card.visible { display: block; }
+
+  .exercise-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 36px rgba(74,93,80,0.10);
+  }
+
+  /* Anxiety — sage */
+  .exercise-card[data-cat="anxiety"] { border-color: var(--sage-light); }
+  .exercise-card[data-cat="anxiety"]:hover { border-color: var(--sage-muted); }
+
+  /* ADHD — sky */
+  .exercise-card[data-cat="adhd"] { border-color: rgba(168,198,208,0.4); }
+  .exercise-card[data-cat="adhd"]:hover { border-color: var(--sky-main); }
+
+  /* Progress — coral */
+  .exercise-card[data-cat="progress"] { border-color: rgba(242,210,189,0.5); }
+  .exercise-card[data-cat="progress"]:hover { border-color: var(--coral-mid); }
+
+  .card-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+  }
+
+  [data-cat="anxiety"] .card-icon { background: var(--sage-light); }
+  [data-cat="adhd"]    .card-icon { background: rgba(168,198,208,0.25); }
+  [data-cat="progress"] .card-icon { background: rgba(242,210,189,0.35); }
+
+  .card-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .card-desc {
+    font-size: 0.845rem;
+    color: var(--subtle);
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-meta { display: flex; gap: 0.65rem; align-items: center; }
+
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 100px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  [data-cat="anxiety"]  .badge { background: var(--sage-light);  color: var(--sage); }
+  [data-cat="adhd"]     .badge { background: rgba(168,198,208,0.25); color: #3b7d90; }
+  [data-cat="progress"] .badge { background: rgba(242,210,189,0.4); color: var(--coral); }
+
+  .start-btn {
+    margin-left: auto;
+    padding: 0.42rem 0.95rem;
+    border-radius: 100px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  [data-cat="anxiety"]  .start-btn { background: var(--sage);     color: white; }
+  [data-cat="adhd"]     .start-btn { background: var(--sky-main); color: var(--dark); }
+  [data-cat="progress"] .start-btn { background: var(--coral);    color: white; }
+
+  .start-btn:hover { opacity: 0.86; transform: scale(0.97); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(29,37,32,0.65);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    align-items: center; justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 26px;
+    width: min(760px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2.4rem;
+    position: relative;
+    animation: slideUp 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid var(--border);
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(28px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute; top: 1.4rem; right: 1.4rem;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg2);
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--subtle);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.18s;
+  }
+
+  .modal-close:hover { background: var(--border); color: var(--dark); }
+
+  .modal-header { margin-bottom: 1.6rem; padding-right: 2rem; }
+
+  .modal-cat-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+  }
+
+  .modal-cat-badge.anxiety  { background: var(--sage-light);         color: var(--sage);   }
+  .modal-cat-badge.adhd     { background: rgba(168,198,208,0.25);    color: #3b7d90;       }
+  .modal-cat-badge.progress { background: rgba(242,210,189,0.4);     color: var(--coral);  }
+
+  .modal-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  /* ── BREATHING RING ── */
+  #breathe-viz {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 2rem 0; gap: 1.4rem;
+  }
+
+  .breathe-ring {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 4s ease-in-out, background 2s ease;
+    position: relative;
+  }
+
+  .breathe-ring::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border-radius: 50%;
+    border: 2px solid var(--sage-light);
+    transition: all 4s ease-in-out;
+  }
+
+  .breathe-ring.inhale { transform: scale(1.6); }
+  .breathe-ring.inhale::before { border-color: var(--sage-muted); }
+  .breathe-ring.exhale { transform: scale(1); }
+  .breathe-ring.hold   { transform: scale(1.6); background: #cbdace; }
+
+  .breathe-instruction {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sage);
+    text-align: center;
+  }
+
+  .breathe-count {
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--dark);
+    font-variant-numeric: tabular-nums;
+    min-width: 2ch; text-align: center;
+  }
+
+  .breathe-progress {
+    width: 100%; max-width: 300px;
+    height: 3px; background: var(--sage-light); border-radius: 100px; overflow: hidden;
+  }
+
+  .breathe-fill {
+    height: 100%; background: var(--sage);
+    border-radius: 100px; transition: width 0.5s linear;
+  }
+
+  /* ── SCHULTE ── */
+  #schulte-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px; max-width: 340px; margin: 0 auto;
+  }
+
+  .schulte-cell {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg2);
+    border-radius: 10px;
+    font-size: 1rem; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.14s;
+    border: 2px solid transparent;
+    color: var(--dark);
+  }
+
+  .schulte-cell:hover  { background: rgba(168,198,208,0.3); border-color: var(--sky-main); }
+  .schulte-cell.found  { background: var(--sky-main); color: var(--dark); cursor: default; }
+  .schulte-cell.wrong  { background: #fee; border-color: #e55; animation: shake 0.3s; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25%      { transform: translateX(-6px); }
+    75%      { transform: translateX(6px); }
+  }
+
+  /* ── STROOP ── */
+  #stroop-area { text-align: center; padding: 1rem 0; }
+
+  .stroop-word {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 3.2rem; font-weight: 800;
+    margin: 1.4rem 0; transition: opacity 0.2s;
+    letter-spacing: -0.02em;
+  }
+
+  .stroop-question { font-size: 0.88rem; color: var(--subtle); margin-bottom: 0.75rem; }
+
+  .stroop-buttons {
+    display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .stroop-btn {
+    padding: 0.6rem 1.3rem;
+    border-radius: 100px;
+    border: 2px solid;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: all 0.14s;
+    background: transparent;
+  }
+
+  .stroop-btn:hover { opacity: 0.78; transform: scale(0.97); }
+
+  .stroop-score-row {
+    display: flex; gap: 2rem; justify-content: center; margin-bottom: 1.4rem;
+  }
+
+  .score-stat { text-align: center; }
+
+  .score-stat .num {
+    font-size: 1.9rem; font-weight: 700;
+    color: #3b7d90; display: block;
+  }
+
+  .score-stat .lbl {
+    font-size: 0.72rem; color: var(--subtle);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* ── ZEN RING ── */
+  #zen-viz {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 1.2rem; padding: 1.4rem 0;
+  }
+
+  .zen-circle-wrap { position: relative; width: 200px; height: 200px; }
+
+  .zen-svg { width: 200px; height: 200px; transform: rotate(-90deg); }
+
+  .zen-track   { fill: none; stroke: var(--sage-light); stroke-width: 6; }
+
+  .zen-progress-ring {
+    fill: none; stroke: var(--sage); stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 565; stroke-dashoffset: 565;
+    transition: stroke-dashoffset 0.5s linear;
+  }
+
+  .zen-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+
+  .zen-phase {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem; font-weight: 600; color: var(--sage); text-align: center;
+  }
+
+  .zen-timer { font-size: 1.75rem; font-weight: 300; color: var(--dark); }
+
+  /* ── CONTROLS ── */
+  .ctrl-row {
+    display: flex; gap: 0.7rem; align-items: center;
+    margin: 1.4rem 0; flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    padding: 0.52rem 1.2rem;
+    border-radius: 100px; border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; transition: all 0.18s;
+  }
+
+  .ctrl-btn.primary         { background: var(--sage);     color: white; }
+  .ctrl-btn.primary.adhd-theme     { background: var(--sky-main); color: var(--dark); }
+  .ctrl-btn.primary.progress-theme { background: var(--coral);    color: white; }
+  .ctrl-btn.secondary { background: var(--bg2); color: var(--mid); border: 1.5px solid var(--border2); }
+  .ctrl-btn:hover     { opacity: 0.84; }
+  .ctrl-btn:disabled  { opacity: 0.38; cursor: not-allowed; }
+
+  .stat-pill {
+    padding: 0.38rem 0.95rem;
+    border-radius: 100px;
+    background: var(--bg2);
+    font-size: 0.78rem; color: var(--mid);
+    border: 1px solid var(--border2);
+  }
+
+  /* ── RESULT ── */
+  .result-msg {
+    padding: 0.9rem 1.1rem; border-radius: 12px;
+    font-size: 0.875rem; margin-top: 1rem; display: none;
+  }
+
+  .result-msg.success { background: var(--sage-light);  color: var(--sage);  display: block; }
+  .result-msg.info    { background: rgba(168,198,208,0.25); color: #3b7d90; display: block; }
+
+  /* ── AI LOADING ── */
+  .ai-loading {
+    display: flex; align-items: center; gap: 0.7rem;
+    color: var(--subtle); font-size: 0.85rem; padding: 1.4rem 0;
+  }
+
+  .ai-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--sage); animation: pulse 1.2s infinite;
+  }
+
+  .ai-dot:nth-child(2) { animation-delay: 0.2s; }
+  .ai-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes pulse {
+    0%,100% { opacity: 0.3; transform: scale(0.8); }
+    50%      { opacity: 1;   transform: scale(1); }
+  }
+
+  /* ── MODAL SCROLLBAR ── */
+  .modal::-webkit-scrollbar       { width: 4px; }
+  .modal::-webkit-scrollbar-track { background: transparent; }
+  .modal::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  /* ── GLOBAL SCROLLBAR ── */
+  ::-webkit-scrollbar       { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--sage-muted); border-radius: 100px; }
+
+  /* ── GROUNDING ── */
+  .breathe-ring { position: relative; }
+
+  /* ── ZEN ── */
+  #zen-viz { position: relative; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    header, .hero, .category-nav, .exercises-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .exercise-grid { grid-template-columns: 1fr; }
+    .modal { padding: 1.6rem 1.1rem; border-radius: 18px; }
+    .stroop-word { font-size: 2.2rem; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <!-- Leaf icon in sage-600 rounded square — exact spec -->
+    <div class="logo-icon-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20c8 0 14-6 15-15-9 1-14 6-15 15z" />
+        <path d="M9 15c2-2 4-4 9-9" />
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-name">Cogni<span>Companion</span></div>
+      <div class="logo-sub">Digital Wellness</div>
+    </div>
+  </div>
+  <div class="header-badge">✦ AI Powered</div>
+</header>
+</header>
+
+<section class="hero">
+  <h1>Train your <em>mind</em>, calm your world</h1>
+  <p>Science-backed exercises for anxiety relief and ADHD focus training — with AI coaching and a personal progress tracker.</p>
+</section>
+
+<div class="category-nav">
+  <button class="cat-btn active" data-cat="anxiety" onclick="filterCat('anxiety')">🌿 Anxiety Relief</button>
+  <button class="cat-btn" data-cat="adhd" onclick="filterCat('adhd')">🧠 ADHD Focus</button>
+  <button class="cat-btn" data-cat="progress" onclick="filterCat('progress')">📊 Progress Report</button>
+  <button class="cat-btn" data-cat="all" onclick="filterCat('all')">All</button>
+</div>
+
+<section class="exercises-section">
+  <p class="section-label">Choose an exercise to begin</p>
+  <div class="exercise-grid">
+
+    <!-- Anxiety Cards -->
+    <div class="exercise-card visible" data-cat="anxiety" data-exercise="box-breathing">
+      <div class="card-icon">🫁</div>
+      <div class="card-title">Box Breathing</div>
+      <div class="card-desc">4-4-4-4 pattern. Inhale, hold, exhale, hold — each for 4 counts. Calms the nervous system in minutes.</div>
+      <div class="card-meta">
+        <span class="badge">Breathing</span>
+        <span class="badge">5 min</span>
+        <button class="start-btn" onclick="openExercise('box-breathing')">Begin →</button>
+      </div>
+    </div>
+
+    <div class="exercise-card visible" data-cat="anxiety" data-exercise="478-breathing">
+      <div class="card-icon">💨</div>
+      <div class="card-title">4-7-8 Breathing</div>
+      <div class="card-desc">A classic anxiety antidote. Inhale for 4, hold for 7, exhale for 8. Activates your parasympathetic system.</div>
+      <div class="card-meta">
+        <span class="badge">Breathing</span>
+        <span class="badge">3 min</span>
+        <button class="start-btn" onclick="openExercise('478-breathing')">Begin →</button>
+      </div>
+    </div>
+
+    <div class="exercise-card visible" data-cat="anxiety" data-exercise="grounding">
+      <div class="card-icon">🌱</div>
+      <div class="card-title">5-4-3-2-1 Grounding</div>
+      <div class="card-desc">Sensory grounding technique. Name 5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste.</div>
+      <div class="card-meta">
+        <span class="badge">Mindfulness</span>
+        <span class="badge">4 min</span>
+        <button class="start-btn" onclick="openExercise('grounding')">Begin →</button>
+      </div>
+    </div>
+
+    <!-- ADHD Cards -->
+    <div class="exercise-card" data-cat="adhd" data-exercise="schulte">
+      <div class="card-icon">🔢</div>
+      <div class="card-title">Schulte Table</div>
+      <div class="card-desc">Find numbers 1–25 in a randomized 5×5 grid as fast as you can. Trains peripheral vision and attention span.</div>
+      <div class="card-meta">
+        <span class="badge">Attention</span>
+        <span class="badge">2–5 min</span>
+        <button class="start-btn" onclick="openExercise('schulte')">Begin →</button>
+      </div>
+    </div>
+
+    <div class="exercise-card" data-cat="adhd" data-exercise="stroop">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">Stroop Color Test</div>
+      <div class="card-desc">Name the ink color, not the word. Challenges selective attention and mental flexibility by battling your brain's reading reflex.</div>
+      <div class="card-meta">
+        <span class="badge">Cognitive</span>
+        <span class="badge">2 min</span>
+        <button class="start-btn" onclick="openExercise('stroop')">Begin →</button>
+      </div>
+    </div>
+
+    <div class="exercise-card" data-cat="adhd" data-exercise="zen">
+      <div class="card-icon">🧘</div>
+      <div class="card-title">Zen Breathing (48s)</div>
+      <div class="card-desc">A 48-second breathing challenge to shake off stress and immediately recenter your focus. Quick and effective.</div>
+      <div class="card-meta">
+        <span class="badge">Breathing</span>
+        <span class="badge">48 sec</span>
+        <button class="start-btn" onclick="openExercise('zen')">Begin →</button>
+      </div>
+    </div>
+
+    <div class="exercise-card" data-cat="adhd" data-exercise="mood">
+      <div class="card-icon">😊</div>
+      <div class="card-title">Mood Tracker</div>
+      <div class="card-desc">Log how you're feeling and your focus level right now. Build a daily habit of checking in with yourself.</div>
+      <div class="card-meta">
+        <span class="badge">Tracking</span>
+        <span class="badge">30 sec</span>
+        <button class="start-btn" onclick="openExercise('mood')">Begin →</button>
+      </div>
+    </div>
+
+    <!-- Progress Report Card (own category) -->
+    <div class="exercise-card" data-cat="progress" data-exercise="progress">
+      <div class="card-icon">📊</div>
+      <div class="card-title">Progress Report</div>
+      <div class="card-desc">See your mood history, exercise streaks, and game scores over time — with AI-generated insights on your trends.</div>
+      <div class="card-meta">
+        <span class="badge">Insights</span>
+        <span class="badge">View</span>
+        <button class="start-btn" onclick="openExercise('progress')">View →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeIfOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <div class="modal-cat-badge" id="modal-badge">Breathing</div>
+      <div class="modal-title" id="modal-title">Box Breathing</div>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ─── Data Store (localStorage) ───────────────────────
+const STORE_KEY = 'mindspace_data_v1';
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { moods: [], scores: { schulte: [], stroop: [], zen: 0, breathing: 0, grounding: 0 } };
+}
+
+function saveData(data) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+function logMood(mood, focus, note) {
+  const data = loadData();
+  data.moods.push({ date: new Date().toISOString(), mood, focus, note: note || '' });
+  saveData(data);
+}
+
+function logScore(type, value) {
+  const data = loadData();
+  if (!data.scores) data.scores = { schulte: [], stroop: [], zen: 0, breathing: 0, grounding: 0 };
+  if (type === 'schulte') data.scores.schulte.push({ date: new Date().toISOString(), time: value });
+  else if (type === 'stroop') data.scores.stroop.push({ date: new Date().toISOString(), accuracy: value });
+  else if (type === 'zen') data.scores.zen = (data.scores.zen || 0) + 1;
+  else if (type === 'breathing') data.scores.breathing = (data.scores.breathing || 0) + 1;
+  else if (type === 'grounding') data.scores.grounding = (data.scores.grounding || 0) + 1;
+  saveData(data);
+}
+
+// ─── State ───────────────────────────────────────────
+let currentExercise = null;
+let breatheInterval = null;
+let schulteTarget = 1;
+let schulteStart = 0;
+let stroopScore = { correct: 0, wrong: 0, total: 0 };
+let zenInterval = null;
+
+// ─── Category Filter ─────────────────────────────────
+function filterCat(cat) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.cat-btn[data-cat="${cat}"]`).classList.add('active');
+  document.querySelectorAll('.exercise-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.classList.add('visible');
+    } else {
+      card.classList.remove('visible');
+    }
+  });
+}
+
+// ─── Modal Open/Close ────────────────────────────────
+function openExercise(id) {
+  currentExercise = id;
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  renderExercise(id);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  clearAllIntervals();
+}
+
+function closeIfOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function clearAllIntervals() {
+  if (breatheInterval) clearInterval(breatheInterval);
+  if (zenInterval) clearInterval(zenInterval);
+  breatheInterval = null;
+  zenInterval = null;
+}
+
+// ─── Exercise Router ─────────────────────────────────
+function renderExercise(id) {
+  const configs = {
+    'box-breathing':  { title: 'Box Breathing',       badge: 'Breathing',   cat: 'anxiety' },
+    '478-breathing':  { title: '4-7-8 Breathing',     badge: 'Breathing',   cat: 'anxiety' },
+    'grounding':      { title: '5-4-3-2-1 Grounding', badge: 'Mindfulness', cat: 'anxiety' },
+    'schulte':        { title: 'Schulte Table',        badge: 'Attention',   cat: 'adhd'    },
+    'stroop':         { title: 'Stroop Color Test',    badge: 'Cognitive',   cat: 'adhd'    },
+    'zen':            { title: 'Zen Breathing (48s)',  badge: 'Breathing',   cat: 'adhd'    },
+    'mood':           { title: 'Mood Tracker',         badge: 'Tracking',    cat: 'adhd'    },
+    'progress':       { title: 'Progress Report',      badge: 'Insights',    cat: 'progress'},
+  };
+  const cfg = configs[id];
+  document.getElementById('modal-title').textContent = cfg.title;
+  const badge = document.getElementById('modal-badge');
+  badge.textContent = cfg.badge;
+  badge.className = 'modal-cat-badge ' + cfg.cat;
+
+  const body = document.getElementById('modal-body');
+  clearAllIntervals();
+
+  if (id === 'box-breathing') renderBoxBreathing(body, 4, 4, 4, 4);
+  else if (id === '478-breathing') renderBoxBreathing(body, 4, 7, 8, 0);
+  else if (id === 'grounding') renderGrounding(body);
+  else if (id === 'schulte') renderSchulte(body);
+  else if (id === 'stroop') renderStroop(body);
+  else if (id === 'zen') renderZen(body);
+  else if (id === 'mood') renderMood(body);
+  else if (id === 'progress') renderProgress(body);
+}
+
+// ─── Box / 4-7-8 Breathing ──────────────────────────
+function renderBoxBreathing(container, inT, holdT, outT, hold2T) {
+  const pattern = [
+    { label: 'Inhale',        dur: inT,    phase: 'inhale' },
+    ...(holdT ? [{ label: 'Hold',  dur: holdT,  phase: 'hold'   }] : []),
+    { label: 'Exhale',        dur: outT,   phase: 'exhale' },
+    ...(hold2T ? [{ label: 'Hold', dur: hold2T, phase: 'hold'   }] : []),
+  ];
+
+  container.innerHTML = `
+    <div id="breathe-viz">
+      <div class="breathe-ring" id="breathe-ring"></div>
+      <div class="breathe-instruction" id="breathe-label">Ready</div>
+      <div class="breathe-count" id="breathe-count">–</div>
+      <div class="breathe-progress"><div class="breathe-fill" id="breathe-fill" style="width:0%"></div></div>
+    </div>
+    <div class="ctrl-row">
+      <button class="ctrl-btn primary" id="breathe-start-btn" onclick="startBreathing()">Start</button>
+      <button class="ctrl-btn secondary" onclick="stopBreathing()">Stop</button>
+      <span class="stat-pill" id="breathe-cycles">Cycles: 0</span>
+    </div>
+    <div id="breathe-ai" class="ai-loading" style="display:none">
+      <div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div>
+      <span>Getting personalized guidance...</span>
+    </div>
+    <div id="breathe-ai-content" style="display:none"></div>
+  `;
+
+  window._breathePattern = pattern;
+  window._breatheCycles = 0;
+  window._breatheRunning = false;
+}
+
+function startBreathing() {
+  if (window._breatheRunning) return;
+  window._breatheRunning = true;
+  document.getElementById('breathe-start-btn').disabled = true;
+  logScore('breathing');
+  runBreatheCycle(0, 0);
+  fetchAIGuidance('breathing');
+}
+
+function stopBreathing() {
+  window._breatheRunning = false;
+  clearAllIntervals();
+  const ring = document.getElementById('breathe-ring');
+  if (ring) ring.className = 'breathe-ring';
+  const lbl = document.getElementById('breathe-label');
+  if (lbl) lbl.textContent = 'Paused';
+  const btn = document.getElementById('breathe-start-btn');
+  if (btn) btn.disabled = false;
+}
+
+function runBreatheCycle(phaseIdx, cycles) {
+  if (!window._breatheRunning) return;
+  const pattern = window._breathePattern;
+  const phase = pattern[phaseIdx];
+  const ring = document.getElementById('breathe-ring');
+  const lbl = document.getElementById('breathe-label');
+  const fill = document.getElementById('breathe-fill');
+  const cycleEl = document.getElementById('breathe-cycles');
+  if (!ring) return;
+
+  ring.className = 'breathe-ring ' + phase.phase;
+  lbl.textContent = phase.label;
+  if (cycleEl) cycleEl.textContent = 'Cycles: ' + cycles;
+
+  let elapsed = 0;
+  const totalMs = phase.dur * 1000;
+  const tick = 100;
+
+  breatheInterval = setInterval(() => {
+    if (!window._breatheRunning) { clearInterval(breatheInterval); return; }
+    elapsed += tick;
+    const count = document.getElementById('breathe-count');
+    if (count) count.textContent = Math.ceil((totalMs - elapsed) / 1000);
+    if (fill) fill.style.width = Math.min(100, (elapsed / totalMs) * 100) + '%';
+
+    if (elapsed >= totalMs) {
+      clearInterval(breatheInterval);
+      const nextPhase = (phaseIdx + 1) % pattern.length;
+      const nextCycles = nextPhase === 0 ? cycles + 1 : cycles;
+      runBreatheCycle(nextPhase, nextCycles);
+    }
+  }, tick);
+}
+
+// ─── 5-4-3-2-1 Grounding ─────────────────────────────
+const GROUND_STEPS = [
+  { n: 5, sense: 'see',   emoji: '👀', color: '#4a7c6f', hint: 'Look around — a wall, a lamp, your hands, anything visible.' },
+  { n: 4, sense: 'feel',  emoji: '🤲', color: '#7b6fa0', hint: 'Notice textures touching your body — chair, clothes, floor under feet.' },
+  { n: 3, sense: 'hear',  emoji: '👂', color: '#c4773a', hint: 'Close your eyes and listen — fan, birds, traffic, your own breath.' },
+  { n: 2, sense: 'smell', emoji: '👃', color: '#4a7c6f', hint: 'Breathe slowly — notice any scent in the air around you.' },
+  { n: 1, sense: 'taste', emoji: '👅', color: '#7b6fa0', hint: 'Notice any taste in your mouth right now.' },
+];
+let groundStep = 0;
+
+function renderGrounding(container) {
+  groundStep = 0;
+  container.innerHTML = `
+    <div id="ground-area" style="text-align:center;padding:1rem 0">
+      <div style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:1.5rem" id="ground-dots"></div>
+      <div style="font-size:3.5rem;margin-bottom:0.75rem;transition:all 0.3s" id="ground-emoji"></div>
+      <div style="font-family:'Instrument Serif',serif;font-size:2rem;color:#4a7c6f;margin-bottom:0.5rem;line-height:1.2" id="ground-instruction"></div>
+      <div style="font-size:0.85rem;color:#7a8a86;margin-bottom:1.75rem;line-height:1.6;max-width:320px;margin-left:auto;margin-right:auto" id="ground-hint"></div>
+      <button class="ctrl-btn primary" id="ground-btn" onclick="groundNext()"></button>
+    </div>
+    <div id="ground-ai-content" style="margin-top:1rem"></div>
+  `;
+  groundRender();
+}
+
+function groundRender() {
+  const s = GROUND_STEPS[groundStep];
+  document.getElementById('ground-emoji').textContent = s.emoji;
+  document.getElementById('ground-instruction').innerHTML = `Name <strong>${s.n}</strong> things you <strong>${s.sense}</strong>`;
+  document.getElementById('ground-hint').textContent = s.hint;
+  document.getElementById('ground-btn').textContent = `Done — I noticed ${s.n} ✓`;
+
+  const dots = document.getElementById('ground-dots');
+  dots.innerHTML = GROUND_STEPS.map((st, i) => `
+    <div style="width:32px;height:32px;border-radius:50%;
+      background:${i < groundStep ? st.color : i === groundStep ? st.color : '#e8e8e8'};
+      display:flex;align-items:center;justify-content:center;
+      font-size:0.75rem;color:${i <= groundStep ? 'white' : '#aaa'};font-weight:600;
+      transition:all 0.4s;
+      box-shadow:${i === groundStep ? '0 0 0 3px ' + st.color + '44' : 'none'}">
+      ${i < groundStep ? '✓' : st.n}
+    </div>`).join('');
+}
+
+function groundNext() {
+  groundStep++;
+  if (groundStep >= GROUND_STEPS.length) {
+    document.getElementById('ground-area').innerHTML = `
+      <div style="text-align:center;padding:2rem 0">
+        <div style="font-size:3.5rem;margin-bottom:1rem">✨</div>
+        <div style="font-family:'Instrument Serif',serif;font-size:2rem;color:#4a7c6f;margin-bottom:0.5rem">You did it!</div>
+        <div style="font-size:0.9rem;color:#7a8a86;line-height:1.6">All 5 senses checked.<br>You are fully grounded in this moment.</div>
+        <div style="display:flex;gap:0.5rem;justify-content:center;margin-top:1.25rem">
+          ${GROUND_STEPS.map(s => `<div style="width:32px;height:32px;border-radius:50%;background:${s.color};display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:white">✓</div>`).join('')}
+        </div>
+        <button class="ctrl-btn secondary" style="margin-top:1.5rem" onclick="renderGrounding(document.getElementById('modal-body'));document.getElementById('modal-body').querySelector('#ground-ai-content') && (document.getElementById('modal-body').querySelector('#ground-ai-content').innerHTML='')">Try Again</button>
+      </div>`;
+    logScore('grounding');
+    fetchAIGuidance('grounding');
+    return;
+  }
+  groundRender();
+}
+
+// ─── Schulte Table ───────────────────────────────────
+function renderSchulte(container) {
+  schulteTarget = 1;
+  schulteStart = 0;
+  const nums = Array.from({length: 25}, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+
+  container.innerHTML = `
+    <div style="display:flex;gap:1.5rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap">
+      <div class="stat-pill">Find: <strong id="s-target">1</strong></div>
+      <div class="stat-pill">Time: <strong id="s-time">0.0s</strong></div>
+      <div class="stat-pill">Found: <strong id="s-found">0</strong>/25</div>
+      <button class="ctrl-btn secondary" style="margin-left:auto" onclick="renderSchulte(document.getElementById('modal-body'))">New Game</button>
+    </div>
+    <div id="schulte-grid">
+      ${nums.map((n, i) => `<div class="schulte-cell" id="sc-${n}" onclick="schulteTap(${n})">${n}</div>`).join('')}
+    </div>
+    <div id="schulte-result" class="result-msg"></div>
+    <div id="schulte-ai" style="margin-top:1.5rem"></div>
+  `;
+
+  window.schulteTick = null;
+}
+
+function schulteTap(n) {
+  if (!schulteStart) { schulteStart = Date.now(); window.schulteTick = setInterval(updateSchulteTimer, 100); }
+  if (n === schulteTarget) {
+    document.getElementById('sc-' + n).className = 'schulte-cell found';
+    document.getElementById('sc-' + n).onclick = null;
+    document.getElementById('s-found').textContent = schulteTarget;
+    schulteTarget++;
+    const targetEl = document.getElementById('s-target');
+    if (targetEl) targetEl.textContent = schulteTarget <= 25 ? schulteTarget : '✓';
+    if (schulteTarget > 25) {
+      clearInterval(window.schulteTick);
+      const elapsed = ((Date.now() - schulteStart) / 1000).toFixed(1);
+      const res = document.getElementById('schulte-result');
+      res.textContent = `Completed in ${elapsed}s! Great focus.`;
+      res.className = 'result-msg info';
+      logScore('schulte', parseFloat(elapsed));
+      fetchAIGuidance('schulte', elapsed);
+    }
+  } else {
+    const cell = document.getElementById('sc-' + n);
+    cell.classList.add('wrong');
+    setTimeout(() => cell.classList.remove('wrong'), 400);
+  }
+}
+
+function updateSchulteTimer() {
+  const el = document.getElementById('s-time');
+  if (el && schulteStart) el.textContent = ((Date.now() - schulteStart) / 1000).toFixed(1) + 's';
+}
+
+// ─── Stroop Test ─────────────────────────────────────
+const STROOP_DATA = [
+  { word: 'RED',    color: 'blue',   hex: '#2563eb' },
+  { word: 'BLUE',   color: 'green',  hex: '#16a34a' },
+  { word: 'GREEN',  color: 'red',    hex: '#dc2626' },
+  { word: 'YELLOW', color: 'purple', hex: '#7c3aed' },
+  { word: 'PURPLE', color: 'orange', hex: '#ea580c' },
+  { word: 'ORANGE', color: 'red',    hex: '#dc2626' },
+  { word: 'RED',    color: 'green',  hex: '#16a34a' },
+  { word: 'BLUE',   color: 'orange', hex: '#ea580c' },
+];
+
+const COLORS = ['red','blue','green','yellow','purple','orange'];
+const COLOR_HEX = { red:'#dc2626', blue:'#2563eb', green:'#16a34a', yellow:'#ca8a04', purple:'#7c3aed', orange:'#ea580c' };
+
+function renderStroop(container) {
+  stroopScore = { correct: 0, wrong: 0, round: 0, total: 20 };
+  container.innerHTML = `
+    <div class="stroop-score-row">
+      <div class="score-stat"><span class="num" id="st-correct">0</span><span class="lbl">Correct</span></div>
+      <div class="score-stat"><span class="num" id="st-wrong" style="color:#e55">0</span><span class="lbl">Wrong</span></div>
+      <div class="score-stat"><span class="num" id="st-left" style="color:var(--muted)">${stroopScore.total}</span><span class="lbl">Remaining</span></div>
+    </div>
+    <div id="stroop-area">
+      <p class="stroop-question">What <em>color</em> is this text written in?</p>
+      <div class="stroop-word" id="stroop-word">–</div>
+      <div class="stroop-buttons" id="stroop-btns"></div>
+    </div>
+    <div id="stroop-result" class="result-msg"></div>
+    <div id="stroop-ai" style="margin-top:1rem"></div>
+  `;
+  nextStroop();
+}
+
+function nextStroop() {
+  if (stroopScore.round >= stroopScore.total) {
+    const acc = Math.round((stroopScore.correct / stroopScore.total) * 100);
+    const res = document.getElementById('stroop-result');
+    res.textContent = `Finished! Accuracy: ${acc}% (${stroopScore.correct}/${stroopScore.total})`;
+    res.className = 'result-msg info';
+    document.getElementById('stroop-area').style.display = 'none';
+    logScore('stroop', acc);
+    fetchAIGuidance('stroop', acc);
+    return;
+  }
+
+  const idx = Math.floor(Math.random() * STROOP_DATA.length);
+  const item = STROOP_DATA[idx];
+  const wordEl = document.getElementById('stroop-word');
+  if (wordEl) { wordEl.textContent = item.word; wordEl.style.color = item.hex; }
+
+  // 4 color options including correct
+  const opts = [item.color];
+  while (opts.length < 4) {
+    const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+    if (!opts.includes(c)) opts.push(c);
+  }
+  opts.sort(() => Math.random() - 0.5);
+
+  const btns = document.getElementById('stroop-btns');
+  if (!btns) return;
+  btns.innerHTML = opts.map(c => `
+    <button class="stroop-btn" style="border-color:${COLOR_HEX[c]};color:${COLOR_HEX[c]}"
+      onclick="answerStroop('${c}','${item.color}')">${c.toUpperCase()}</button>
+  `).join('');
+
+  stroopScore.round++;
+  const leftEl = document.getElementById('st-left');
+  if (leftEl) leftEl.textContent = stroopScore.total - stroopScore.round + 1;
+}
+
+function answerStroop(chosen, correct) {
+  if (chosen === correct) {
+    stroopScore.correct++;
+    document.getElementById('st-correct').textContent = stroopScore.correct;
+  } else {
+    stroopScore.wrong++;
+    document.getElementById('st-wrong').textContent = stroopScore.wrong;
+  }
+  nextStroop();
+}
+
+// ─── Zen 48s Breathing ──────────────────────────────
+function renderZen(container) {
+  const TOTAL = 48;
+  const zenPhases = [
+    { label: 'Breathe in',  dur: 4  },
+    { label: 'Hold',        dur: 4  },
+    { label: 'Breathe out', dur: 8  },
+    // repeat x3 = 48s
+  ];
+
+  container.innerHTML = `
+    <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6">
+      A 48-second challenge to immediately recenter your focus. Follow the ring.
+    </p>
+    <div id="zen-viz">
+      <div class="zen-circle-wrap">
+        <svg class="zen-svg" viewBox="0 0 200 200">
+          <circle class="zen-track" cx="100" cy="100" r="90"/>
+          <circle class="zen-progress-ring" id="zen-ring" cx="100" cy="100" r="90"/>
+        </svg>
+        <div class="zen-inner">
+          <div class="zen-phase" id="zen-phase">Ready</div>
+          <div class="zen-timer" id="zen-timer">48</div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <button class="ctrl-btn primary adhd-theme" id="zen-btn" onclick="startZen()">Start (48s)</button>
+    </div>
+    <div id="zen-result" class="result-msg"></div>
+    <div id="zen-ai" style="margin-top:1rem"></div>
+  `;
+}
+
+function startZen() {
+  const btn = document.getElementById('zen-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Running…'; }
+
+  const TOTAL = 48;
+  const phases = [
+    { label: 'Breathe in',  dur: 4 },
+    { label: 'Hold',        dur: 4 },
+    { label: 'Breathe out', dur: 8 },
+    { label: 'Breathe in',  dur: 4 },
+    { label: 'Hold',        dur: 4 },
+    { label: 'Breathe out', dur: 8 },
+    { label: 'Breathe in',  dur: 4 },
+    { label: 'Hold',        dur: 4 },
+    { label: 'Breathe out', dur: 8 },
+  ]; // 48s total
+
+  let elapsed = 0;
+  const circumference = 565;
+  let phaseIdx = 0;
+  let phaseElapsed = 0;
+
+  zenInterval = setInterval(() => {
+    elapsed++;
+    phaseElapsed++;
+
+    const ring = document.getElementById('zen-ring');
+    const timerEl = document.getElementById('zen-timer');
+    const phaseEl = document.getElementById('zen-phase');
+    if (!ring) { clearInterval(zenInterval); return; }
+
+    const progress = elapsed / TOTAL;
+    ring.style.strokeDashoffset = circumference * (1 - progress);
+    if (timerEl) timerEl.textContent = TOTAL - elapsed;
+
+    const phase = phases[phaseIdx];
+    if (phaseEl) phaseEl.textContent = phase ? phase.label : '';
+
+    if (phase && phaseElapsed >= phase.dur) {
+      phaseIdx++;
+      phaseElapsed = 0;
+    }
+
+    if (elapsed >= TOTAL) {
+      clearInterval(zenInterval);
+      if (phaseEl) phaseEl.textContent = 'Complete ✓';
+      if (timerEl) timerEl.textContent = '0';
+      const res = document.getElementById('zen-result');
+      if (res) { res.textContent = '48 seconds complete. Your focus is reset.'; res.className = 'result-msg info'; }
+      logScore('zen');
+      fetchAIGuidance('zen');
+    }
+  }, 1000);
+}
+
+// ─── Mood Tracker ─────────────────────────────────────
+const MOODS = [
+  { emoji: '😞', label: 'Low',      val: 1, color: '#c4773a' },
+  { emoji: '😕', label: 'Down',     val: 2, color: '#d4a574' },
+  { emoji: '😐', label: 'Okay',     val: 3, color: '#8ab5ab' },
+  { emoji: '🙂', label: 'Good',     val: 4, color: '#4a7c6f' },
+  { emoji: '😄', label: 'Great',    val: 5, color: '#3a6b5e' },
+];
+const FOCUS_LEVELS = [
+  { label: 'Scattered', val: 1 },
+  { label: 'Distracted', val: 2 },
+  { label: 'Neutral', val: 3 },
+  { label: 'Focused', val: 4 },
+  { label: 'Locked In', val: 5 },
+];
+
+let moodSelected = null;
+let focusSelected = null;
+
+function renderMood(container) {
+  moodSelected = null;
+  focusSelected = null;
+
+  container.innerHTML = `
+    <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6">
+      Take a moment to check in. There's no right or wrong answer — just notice how you feel right now.
+    </p>
+
+    <p style="font-size:0.8rem;font-weight:500;color:var(--mid);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em">How's your mood?</p>
+    <div style="display:flex;gap:0.6rem;margin-bottom:1.75rem;flex-wrap:wrap" id="mood-options">
+      ${MOODS.map(m => `
+        <button onclick="selectMood(${m.val})" id="mood-${m.val}"
+          style="flex:1;min-width:60px;padding:0.9rem 0.5rem;border-radius:14px;border:2px solid #eee;background:white;cursor:pointer;text-align:center;transition:all 0.2s">
+          <div style="font-size:1.8rem;margin-bottom:0.25rem">${m.emoji}</div>
+          <div style="font-size:0.72rem;color:var(--muted)">${m.label}</div>
+        </button>`).join('')}
+    </div>
+
+    <p style="font-size:0.8rem;font-weight:500;color:var(--mid);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em">How's your focus?</p>
+    <div style="display:flex;gap:0.6rem;margin-bottom:1.75rem;flex-wrap:wrap" id="focus-options">
+      ${FOCUS_LEVELS.map(f => `
+        <button onclick="selectFocus(${f.val})" id="focus-${f.val}"
+          style="flex:1;min-width:60px;padding:0.7rem 0.5rem;border-radius:100px;border:2px solid #eee;background:white;cursor:pointer;font-size:0.78rem;color:var(--mid);transition:all 0.2s">
+          ${f.label}
+        </button>`).join('')}
+    </div>
+
+    <textarea id="mood-note" placeholder="Anything on your mind? (optional)"
+      style="width:100%;min-height:70px;padding:0.85rem;border-radius:12px;border:1.5px solid #eee;font-family:inherit;font-size:0.875rem;resize:vertical;margin-bottom:1.25rem;color:var(--mid)"></textarea>
+
+    <div class="ctrl-row">
+      <button class="ctrl-btn primary adhd-theme" id="mood-save-btn" onclick="saveMood()" disabled>Save Check-In</button>
+    </div>
+    <div id="mood-result" class="result-msg"></div>
+    <div id="mood-ai" style="margin-top:1rem"></div>
+  `;
+}
+
+function selectMood(val) {
+  moodSelected = val;
+  MOODS.forEach(m => {
+    const btn = document.getElementById('mood-' + m.val);
+    if (m.val === val) {
+      btn.style.borderColor = m.color;
+      btn.style.background = m.color + '18';
+    } else {
+      btn.style.borderColor = '#eee';
+      btn.style.background = 'white';
+    }
+  });
+  checkMoodReady();
+}
+
+function selectFocus(val) {
+  focusSelected = val;
+  FOCUS_LEVELS.forEach(f => {
+    const btn = document.getElementById('focus-' + f.val);
+    if (f.val === val) {
+      btn.style.borderColor = 'var(--lavender)';
+      btn.style.background = 'var(--lavender-light)';
+      btn.style.color = 'var(--lavender)';
+    } else {
+      btn.style.borderColor = '#eee';
+      btn.style.background = 'white';
+      btn.style.color = 'var(--mid)';
+    }
+  });
+  checkMoodReady();
+}
+
+function checkMoodReady() {
+  const btn = document.getElementById('mood-save-btn');
+  if (btn) btn.disabled = !(moodSelected && focusSelected);
+}
+
+function saveMood() {
+  if (!moodSelected || !focusSelected) return;
+  const note = document.getElementById('mood-note').value;
+  logMood(moodSelected, focusSelected, note);
+
+  const res = document.getElementById('mood-result');
+  res.textContent = '✓ Check-in saved! Your progress report has been updated.';
+  res.className = 'result-msg info';
+
+  document.getElementById('mood-save-btn').disabled = true;
+  document.getElementById('mood-save-btn').textContent = 'Saved ✓';
+
+  fetchAIGuidance('mood', { mood: moodSelected, focus: focusSelected });
+}
+
+// ─── Progress Report ─────────────────────────────────
+function renderProgress(container) {
+  const data = loadData();
+  const moods = data.moods || [];
+  const scores = data.scores || { schulte: [], stroop: [], zen: 0, breathing: 0, grounding: 0 };
+
+  if (moods.length === 0 && scores.schulte.length === 0 && scores.stroop.length === 0 && !scores.zen && !scores.breathing && !scores.grounding) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:2.5rem 0">
+        <div style="font-size:3rem;margin-bottom:1rem">📊</div>
+        <div style="font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--lavender);margin-bottom:0.5rem">No data yet</div>
+        <div style="font-size:0.875rem;color:var(--muted);line-height:1.6;max-width:320px;margin:0 auto">
+          Complete a few exercises or log your mood, then come back here to see your trends and AI insights.
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Recent moods (last 7)
+  const recentMoods = moods.slice(-7);
+  const avgMood = recentMoods.length ? (recentMoods.reduce((s, m) => s + m.mood, 0) / recentMoods.length).toFixed(1) : '–';
+  const avgFocus = recentMoods.length ? (recentMoods.reduce((s, m) => s + m.focus, 0) / recentMoods.length).toFixed(1) : '–';
+
+  // Schulte best/avg
+  const schulteTimes = scores.schulte.map(s => s.time);
+  const schulteBest = schulteTimes.length ? Math.min(...schulteTimes).toFixed(1) : '–';
+  const schulteAvg = schulteTimes.length ? (schulteTimes.reduce((a,b)=>a+b,0)/schulteTimes.length).toFixed(1) : '–';
+
+  // Stroop best/avg
+  const stroopAccs = scores.stroop.map(s => s.accuracy);
+  const stroopBest = stroopAccs.length ? Math.max(...stroopAccs) : '–';
+  const stroopAvg = stroopAccs.length ? Math.round(stroopAccs.reduce((a,b)=>a+b,0)/stroopAccs.length) : '–';
+
+  const totalSessions = (scores.zen||0) + (scores.breathing||0) + (scores.grounding||0) + scores.schulte.length + scores.stroop.length;
+
+  // Mood chart bars
+  const moodBarsHTML = recentMoods.map(m => {
+    const moodInfo = MOODS.find(x => x.val === m.mood);
+    const height = (m.mood / 5) * 100;
+    const date = new Date(m.date);
+    const dayLabel = date.toLocaleDateString(undefined, { weekday: 'short' });
+    return `
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;flex:1">
+        <div style="font-size:1.1rem">${moodInfo.emoji}</div>
+        <div style="width:100%;max-width:28px;height:80px;background:#f0f0f0;border-radius:6px;display:flex;align-items:flex-end;overflow:hidden">
+          <div style="width:100%;height:${height}%;background:${moodInfo.color};border-radius:6px;transition:height 0.6s ease"></div>
+        </div>
+        <div style="font-size:0.65rem;color:var(--muted)">${dayLabel}</div>
+      </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;margin-bottom:1.5rem">
+      <div style="background:var(--gold-light);border-radius:14px;padding:1.1rem">
+        <div style="font-size:1.8rem;font-weight:500;color:var(--gold)">${totalSessions}</div>
+        <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em">Total Sessions</div>
+      </div>
+      <div style="background:var(--sage-light);border-radius:14px;padding:1.1rem">
+        <div style="font-size:1.8rem;font-weight:500;color:var(--sage)">${avgMood}<span style="font-size:1rem">/5</span></div>
+        <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em">Avg Mood (7d)</div>
+      </div>
+    </div>
+
+    ${recentMoods.length ? `
+    <p class="section-label" style="margin-bottom:1rem">Mood Trend (last ${recentMoods.length} check-ins)</p>
+    <div style="display:flex;gap:0.5rem;align-items:flex-end;margin-bottom:2rem;padding:0 0.25rem">
+      ${moodBarsHTML}
+    </div>` : ''}
+
+    <p class="section-label" style="margin-bottom:1rem">Game Performance</p>
+    <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.5rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.1rem;background:var(--bg);border-radius:12px">
+        <div>
+          <div style="font-size:0.875rem;font-weight:500;color:var(--dark)">🔢 Schulte Table</div>
+          <div style="font-size:0.75rem;color:var(--muted)">${scores.schulte.length} sessions played</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:1.1rem;font-weight:500;color:var(--lavender)">${schulteBest}s</div>
+          <div style="font-size:0.7rem;color:var(--muted)">best · avg ${schulteAvg}s</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.1rem;background:var(--bg);border-radius:12px">
+        <div>
+          <div style="font-size:0.875rem;font-weight:500;color:var(--dark)">🎨 Stroop Test</div>
+          <div style="font-size:0.75rem;color:var(--muted)">${scores.stroop.length} sessions played</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:1.1rem;font-weight:500;color:var(--lavender)">${stroopBest}%</div>
+          <div style="font-size:0.7rem;color:var(--muted)">best · avg ${stroopAvg}%</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.1rem;background:var(--bg);border-radius:12px">
+        <div>
+          <div style="font-size:0.875rem;font-weight:500;color:var(--dark)">🧘 Zen Breathing</div>
+          <div style="font-size:0.75rem;color:var(--muted)">Quick resets used</div>
+        </div>
+        <div style="font-size:1.1rem;font-weight:500;color:var(--sage)">${scores.zen || 0}×</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.1rem;background:var(--bg);border-radius:12px">
+        <div>
+          <div style="font-size:0.875rem;font-weight:500;color:var(--dark)">🫁 Breathing Exercises</div>
+          <div style="font-size:0.75rem;color:var(--muted)">Box / 4-7-8 sessions</div>
+        </div>
+        <div style="font-size:1.1rem;font-weight:500;color:var(--sage)">${scores.breathing || 0}×</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.1rem;background:var(--bg);border-radius:12px">
+        <div>
+          <div style="font-size:0.875rem;font-weight:500;color:var(--dark)">🌱 Grounding</div>
+          <div style="font-size:0.75rem;color:var(--muted)">5-4-3-2-1 completions</div>
+        </div>
+        <div style="font-size:1.1rem;font-weight:500;color:var(--sage)">${scores.grounding || 0}×</div>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="ctrl-btn primary progress-theme" onclick="fetchAIGuidance('progress', {avgMood: '${avgMood}', avgFocus: '${avgFocus}', totalSessions: ${totalSessions}, schulteAvg: '${schulteAvg}', stroopAvg: '${stroopAvg}'})">✦ Get AI Insights</button>
+      <button class="ctrl-btn secondary" onclick="if(confirm('Clear all your saved progress data?')){localStorage.removeItem(STORE_KEY);renderProgress(document.getElementById('modal-body'))}">Reset Data</button>
+    </div>
+    <div id="progress-ai" style="margin-top:1rem"></div>
+  `;
+}
+
+
+async function fetchAIGuidance(type, data) {
+  const prompts = {
+    breathing: `You are a calm mindfulness coach. The user just completed a breathing exercise. In 3-4 warm, encouraging sentences, explain the physiological benefits of what they just did and give one tip to deepen the practice. Keep it concise and calming.`,
+    grounding: `You are a gentle anxiety therapist. The user just completed a 5-4-3-2-1 grounding exercise. In 3 sentences, affirm what they accomplished, explain why it works for anxiety, and suggest one small next step. Be warm and grounded.`,
+    schulte: `You are a focus coach. The user just completed a Schulte Table exercise${data ? ` in ${data} seconds` : ''}. In 2-3 sentences explain how this trains their peripheral vision and attention, and give one encouraging tip for improvement.`,
+    stroop: `You are a cognitive trainer. The user just completed the Stroop Color-Word Test with ${data || 'some'}% accuracy. In 2-3 sentences explain what their performance reveals about their selective attention, and give one practical tip for daily focus improvement.`,
+    zen: `You are a mindfulness guide. The user just completed a 48-second zen breathing exercise. In 2-3 warm sentences, explain how this quick reset works neurologically and encourage them to use it throughout their day.`,
+    mood: `You are a supportive ADHD coach. The user just logged a mood check-in: mood level ${data?.mood || '?'}/5 and focus level ${data?.focus || '?'}/5 (5 being best). In 2-3 warm, non-judgmental sentences, acknowledge how they're feeling and offer one small, practical suggestion for the rest of their day based on these levels. Avoid being clinical or generic.`,
+    progress: `You are an encouraging ADHD and wellness coach reviewing someone's progress data. Here's their data: average mood ${data?.avgMood || 'N/A'}/5, average focus ${data?.avgFocus || 'N/A'}/5, total exercise sessions completed: ${data?.totalSessions || 0}, Schulte Table average time: ${data?.schulteAvg || 'N/A'} seconds, Stroop Test average accuracy: ${data?.stroopAvg || 'N/A'}%. In 4-5 sentences, give a personalized, encouraging summary of their trends, point out one positive pattern, and suggest one specific area or exercise to focus on next. Be warm and specific, not generic.`,
+  };
+
+  // Find the right container
+  const containerId = { breathing: 'breathe-ai', grounding: 'ground-ai-content', schulte: 'schulte-ai', stroop: 'stroop-ai', zen: 'zen-ai', mood: 'mood-ai', progress: 'progress-ai' }[type];
+  const el = document.getElementById(containerId);
+  if (!el) return;
+
+  el.style.display = 'block';
+  el.innerHTML = `<div class="ai-loading"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div><span style="color:var(--muted);font-size:0.85rem">Getting personalized guidance…</span></div>`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompts[type] }]
+      })
+    });
+
+    const json = await res.json();
+    const text = json.content?.map(b => b.text || '').join('') || 'Great work completing this exercise!';
+
+    const catColor = { breathing: 'sage', grounding: 'sage', schulte: 'lavender', stroop: 'lavender', zen: 'lavender', mood: 'lavender', progress: 'gold' }[type];
+    const bg = catColor === 'sage' ? 'var(--sage-light)' : catColor === 'gold' ? 'var(--gold-light)' : 'var(--lavender-light)';
+    const col = catColor === 'sage' ? 'var(--sage)' : catColor === 'gold' ? 'var(--gold)' : 'var(--lavender)';
+
+    el.innerHTML = `
+      <div style="border-radius:14px;padding:1.25rem 1.4rem;background:${bg};margin-top:1.25rem">
+        <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:${col};font-weight:500;margin-bottom:0.5rem">✦ AI Guidance</div>
+        <div style="font-size:0.875rem;line-height:1.75;color:var(--mid)">${text}</div>
+      </div>
+    `;
+  } catch (e) {
+    el.innerHTML = `<p style="font-size:0.85rem;color:var(--muted);margin-top:1rem">Great work! Keep practicing to build lasting habits.</p>`;
+  }
+}
+
+// Initial state
+filterCat('anxiety');
+</script>
+</body>
+</html>
